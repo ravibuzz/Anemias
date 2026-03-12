@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulado Interativo: Anemias (Fisiopatologia e Clínica)</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Inter', sans-serif; background-color: #f8fafc; }
+        .question-card { transition: all 0.3s ease; }
+        .option-label { cursor: pointer; border: 2px solid #e2e8f0; transition: all 0.2s; }
+        .option-input:checked + .option-label { border-color: #3b82f6; background-color: #eff6ff; }
+        .correct { background-color: #dcfce7 !important; border-color: #22c55e !important; }
+        .incorrect { background-color: #fee2e2 !important; border-color: #ef4444 !important; }
+        .explanation { display: none; }
+        .show-explanation { display: block; }
+    </style>
+</head>
+<body class="p-4 md:p-8">
+
+    <div class="max-w-4xl mx-auto">
+        <!-- Header -->
+        <header class="mb-10 text-center">
+            <h1 class="text-3xl font-bold text-slate-800 mb-2">Simulado de Hematologia: Anemias</h1>
+            <p class="text-slate-600">Fisiopatologia, Diagnóstico e Clínica para Provas de Residência e Graduação</p>
+            <div class="mt-6 flex flex-wrap justify-center gap-2">
+                <span class="px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">30 Questões</span>
+                <span class="px-3 py-1 bg-green-100 text-green-700 rounded-full text-sm font-medium">Gabarito Comentado</span>
+                <span class="px-3 py-1 bg-purple-100 text-purple-700 rounded-full text-sm font-medium">Nível: Difícil</span>
+            </div>
+        </header>
+
+        <!-- Progress Bar -->
+        <div class="sticky top-4 z-10 bg-white/80 backdrop-blur p-4 rounded-xl shadow-sm mb-8 border border-slate-200">
+            <div class="flex justify-between items-center mb-2">
+                <span id="progress-text" class="text-sm font-semibold text-slate-700">Tópico 1: Conceitos e Classificação</span>
+                <span id="score-text" class="text-sm font-bold text-blue-600">Pontuação: 0/30</span>
+            </div>
+            <div class="w-full bg-slate-200 rounded-full h-2">
+                <div id="progress-bar" class="bg-blue-600 h-2 rounded-full transition-all" style="width: 3.33%"></div>
+            </div>
+        </div>
+
+        <!-- Question Container -->
+        <div id="quiz-container">
+            <!-- As questões serão inseridas aqui pelo JavaScript -->
+        </div>
+
+        <!-- Navigation -->
+        <div class="flex justify-between items-center mt-8">
+            <button id="prev-btn" class="px-6 py-2 bg-slate-200 text-slate-700 rounded-lg font-medium hover:bg-slate-300 disabled:opacity-50 transition" disabled>Anterior</button>
+            <span id="nav-info" class="text-slate-500 text-sm">Questão 1 de 30</span>
+            <button id="next-btn" class="px-6 py-2 bg-blue-600 text-white rounded-lg font-medium hover:bg-blue-700 transition">Próxima</button>
+        </div>
+
+        <!-- Final Results -->
+        <div id="results-screen" class="hidden text-center p-12 bg-white rounded-2xl shadow-xl border border-slate-200 mt-8">
+            <h2 class="text-4xl font-bold text-slate-800 mb-4">Simulado Concluído!</h2>
+            <p id="final-score-desc" class="text-xl text-slate-600 mb-8 font-medium"></p>
+            <div class="flex justify-center gap-4">
+                <button onclick="location.reload()" class="px-8 py-3 bg-blue-600 text-white rounded-xl font-bold hover:bg-blue-700 shadow-lg shadow-blue-200">Reiniciar Simulado</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            // TÓPICO 1
+            {
+                topic: "Tópico 1: Conceitos Gerais e Classificação",
+                question: "Uma gestante de 26 anos, no segundo trimestre de gestação, apresenta hemograma com hemoglobina de 10,8 g/dL e hematócrito de 32%. A paciente encontra-se assintomática e o exame físico é normal. Sobre a fisiopatologia do quadro anêmico apresentado, assinale a alternativa correta:",
+                options: [
+                    "Trata-se de uma anemia absoluta, caracterizada por destruição periférica aumentada de eritrócitos.",
+                    "Ocorre devido a uma falha estrutural da medula óssea em responder à demanda de eritropoietina.",
+                    "Representa uma anemia relativa, decorrente de um processo fisiológico de hemodiluição por aumento significativo do volume plasmático.",
+                    "O quadro reflete uma anemia hiporregenerativa secundária à deficiência latente de ferro e folato.",
+                    "Há uma verdadeira redução patológica da massa eritrocitária no organismo, configurando uma urgência hematológica."
+                ],
+                answer: 2,
+                explanation: "<b>A e E incorretas:</b> Descrevem anemia absoluta (redução real da massa de hemácias).<br><b>B e D incorretas:</b> Não há falha medular ou carência comprovada; o quadro é fisiológico.<br><b>C CORRETA:</b> Na gestação, ocorre aumento do volume plasmático maior que o aumento da massa eritrocitária, gerando hemodiluição (anemia relativa)."
+            },
+            {
+                topic: "Tópico 1: Conceitos Gerais e Classificação",
+                question: "Um paciente de 35 anos é admitido com hemorragia digestiva alta volumosa. Após estabilização, a Hb é 8,5 g/dL. Qual o achado esperado na contagem de reticulócitos e seu significado?",
+                options: [
+                    "Reticulopenia, indicando que a medula óssea não possui os nutrientes necessários.",
+                    "Reticulocitose intensa, demonstrando que a medula óssea está saudável e tenta compensar a perda.",
+                    "Contagem reticulocitária normal, pois o tempo de trânsito medular impede alteração aguda.",
+                    "Reticulocitose discreta, sugerindo uma síndrome mielodisplásica subjacente.",
+                    "Reticulopenia severa, reflexo de uma supressão transitória da eritropoietina."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> Hemorragias agudas e hemólises são anemias regenerativas. Uma medula íntegra responde à anemia aumentando a produção e liberação de reticulócitos.<br><b>A, D e E incorretas:</b> Reticulopenia indica falha na produção (anemia arregenerativa).<br><b>C incorreta:</b> A medula responde rapidamente ao estímulo da EPO após a perda sanguínea."
+            },
+            {
+                topic: "Tópico 1: Conceitos Gerais e Classificação",
+                question: "Correlacione os sinais específicos com a provável etiologia e assinale a alternativa correta:",
+                options: [
+                    "Úlceras em membros inferiores são achados patognomônicos da deficiência de B12.",
+                    "Deformidades ósseas faciais são associadas à evolução da anemia ferropriva crônica.",
+                    "Coiloníquia, unhas em formato de colher, é um sinal associado à anemia ferropriva.",
+                    "Hipercinese circulatória com sopro sistólico é exclusiva das anemias hemolíticas.",
+                    "Icterícia escleral aponta primariamente para uma insuficiência medular global."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> A coiloníquia é um sinal ectoscópico clássico de ferropenia grave e crônica.<br><b>A incorreta:</b> Úlceras são típicas da Anemia Falciforme.<br><b>B incorreta:</b> Deformidades ósseas ocorrem na Talassemia Major pela expansão medular.<br><b>D incorreta:</b> Hipercinese ocorre em qualquer anemia grave.<br><b>E incorreta:</b> Icterícia sugere hemólise, não aplasia medular."
+            },
+            {
+                topic: "Tópico 1: Conceitos Gerais e Classificação",
+                question: "Idoso de 72 anos com fraqueza, letargia e dispneia. Exame: palidez, taquicardia, pulso amplo e sopro sistólico mitral. O mecanismo responsável é:",
+                options: [
+                    "Estado de hipercinese circulatória como mecanismo compensatório de aumento do débito cardíaco.",
+                    "Infiltração amiloide secundária à anemia das doenças crônicas.",
+                    "Degeneração neurológica autônoma por anemia megaloblástica.",
+                    "Acúmulo de ferro no miocárdio gerando cardiomiopatia dilatada.",
+                    "Toxicidade direta das hemácias falcizadas sobre o endotélio valvar."
+                ],
+                answer: 0,
+                explanation: "<b>A CORRETA:</b> A anemia reduz a oferta de O2, levando a uma resposta adrenérgica e compensatória de aumento do débito cardíaco (hipercinese).<br><b>B, C, D e E incorretas:</b> São mecanismos de doenças específicas que não explicam o quadro de compensação hemodinâmica geral descrito."
+            },
+            {
+                topic: "Tópico 1: Conceitos Gerais e Classificação",
+                question: "Qual dos achados abaixo define corretamente um quadro de anemia arregenerativa ou hiporregenerativa?",
+                options: [
+                    "Ocorre por defeitos extracorpusculares, resultando em reticulocitose.",
+                    "Caracteriza-se por reticulopenia e ocorre quando a medula não consegue suprir a demanda por falta de matéria-prima ou falha estrutural.",
+                    "Definida exclusivamente pela presença de macrocitose, independente do reticulócito.",
+                    "Perfil clássico de crises de sequestro esplênico e hemólises autoimunes.",
+                    "Condição onde a massa eritrocitária é estável, mas a Hb cai por expansão plasmática."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> Arregenerativa/Hipoproliferativa significa reticulócitos baixos (reticulopenia) por falha na produção medular.<br><b>A e D incorretas:</b> Descrevem causas regenerativas.<br><b>C incorreta:</b> Macrocitose é morfológico, não fisiopatológico.<br><b>E incorreta:</b> Isso define anemia relativa."
+            },
+            {
+                topic: "Tópico 1: Conceitos Gerais e Classificação",
+                question: "Ao avaliar Hb 9, VCM 68, HCM 20 e RDW 17%, qual a conduta baseada nos dados morfológicos?",
+                options: [
+                    "Sugere anemia macrocítica hipercrômica; repor fator intrínseco.",
+                    "Trata-se de anemia microcítica e hipocrômica com anisocitose; solicitar painel de ferro.",
+                    "A classificação aponta para falha primária na síntese de DNA.",
+                    "Os índices indicam perda sanguínea aguda (normo/normo).",
+                    "O aumento do VCM dispensa a necessidade de ferro sérico."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> VCM < 80 e HCM < 27 indicam microcitose e hipocromia. RDW > 14-15% indica anisocitose. O próximo passo é o painel de ferro para diferenciar ferropriva de talassemia ou ADC.<br><b>A, C e E incorretas:</b> O VCM está baixo, não alto.<br><b>D incorreta:</b> Hemorragia aguda cursa com índices normocíticos inicialmente."
+            },
+
+            // TÓPICO 2
+            {
+                topic: "Tópico 2: Metabolismo do Ferro e Anemia Ferropriva",
+                question: "Sobre o metabolismo do ferro em dietas vegetais (ferro não heme), assinale a correta:",
+                options: [
+                    "O ferro não heme é absorvido quase intacto via transportadores de heme.",
+                    "O ferro férrico (Fe3+) vegetal precisa ser reduzido a ferroso (Fe2+) pelo DMT1 ou Vitamina C.",
+                    "Fitatos e polifenóis aumentam expressivamente a absorção do ferro.",
+                    "Todo ferro absorvido segue para a circulação pela haptocorrina.",
+                    "Suplementação com cálcio otimiza a conversão de ferro férrico em ferroso."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> O ferro vegetal ($Fe^{3+}$) é mal absorvido; precisa ser reduzido a $Fe^{2+}$ para entrar no enterócito via DMT1.<br><b>A incorreta:</b> O transportador de heme é para origem animal.<br><b>C incorreta:</b> Fitatos/chás diminuem a absorção.<br><b>D incorreta:</b> Ferro pode ser retido como ferritina no enterócito.<br><b>E incorreta:</b> Cálcio compete e atrapalha a absorção."
+            },
+            {
+                topic: "Tópico 2: Metabolismo do Ferro e Anemia Ferropriva",
+                question: "A hepcidina é o principal regulador do ferro. Seu mecanismo é:",
+                options: [
+                    "Estimular o DMT1 em estados de hipóxia.",
+                    "Ativar a ceruloplasmina plasmática.",
+                    "Induzir a degradação da ferroportina, impedindo a saída de ferro das células.",
+                    "Suprimir a síntese de transferrina no fígado.",
+                    "Inibir receptores de eritropoietina na medula."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> A hepcidina degrada a ferroportina. Sem a 'porta' (ferroportina), o ferro fica preso dentro do enterócito e do macrófago.<br><b>A, B, D e E incorretas:</b> Não são mecanismos primários da hepcidina."
+            },
+            {
+                topic: "Tópico 2: Metabolismo do Ferro e Anemia Ferropriva",
+                question: "Mulher com menorragia apresenta Hb 10,2, VCM 72, HCM 24. O painel de ferro mostrará:",
+                options: [
+                    "Ferro baixo, ferritina alta, CTLF reduzida.",
+                    "Ferro elevado, ferritina reduzida, IST > 50%.",
+                    "Ferro baixo, saturação reduzida, ferritina < 10 mcg/L e CTLF elevada.",
+                    "Ferro normal, ferritina ausente, RDW diminuído.",
+                    "Depósito medular preservado com hepcidina elevada."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> Padrão clássico da ferropriva: ferro baixo, saturação (IST) baixa, estoque (ferritina) exaurido e CTLF alta (fígado tentando captar ferro).<br><b>A incorreta:</b> Descreve anemia de doença crônica.<br><b>B e E incorretas:</b> Descrevem sobrecarga de ferro."
+            },
+            {
+                topic: "Tópico 2: Metabolismo do Ferro e Anemia Ferropriva",
+                question: "Lactante com dieta inadequada, Hb 7, VCM 60 e plaquetas 650.000. Justificativa da plaquetose:",
+                options: [
+                    "Síndrome mieloproliferativa associada.",
+                    "Desvio de maturação linfoide.",
+                    "Plaquetose reacional pela hiperestimulação da EPO/medula (precursores comuns).",
+                    "Resposta autoimune com anticorpos anti-trombopoietina.",
+                    "Fragmentos celulares contados erroneamente como plaquetas."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> Na anemia ferropriva grave, a EPO elevada estimula a medula; como eritrócitos e plaquetas têm precursores comuns, ocorre trombocitose reacional.<br><b>A incorreta:</b> É um processo benigno, não neoplásico.<br><b>E incorreta:</b> Embora fragmentos ocorram, o mecanismo fisiológico principal é a produção aumentada."
+            },
+            {
+                topic: "Tópico 2: Metabolismo do Ferro e Anemia Ferropriva",
+                question: "Assinale a alternativa que descreve o estágio de 'Eritropoiese Deficiente' (Estágio 2):",
+                options: [
+                    "Estoques exauridos, mas ferro sérico e Hb normais.",
+                    "Queda do ferro sérico e IST, aumento da CTLF, mas Hb e VCM ainda normais.",
+                    "Redução isolada da ferritina com Hb severamente reduzida.",
+                    "Aumento compensatório do ferro medular.",
+                    "Microcitose extrema, RDW aumentado e ferro sérico alto."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> No estágio 2, o estoque acabou (ferritina baixa) e o ferro circulante começa a faltar, mas a anemia (queda de Hb) ainda não se instalou morfologicamente.<br><b>A incorreta:</b> Isso é o Estágio 1 (depleção de estoque).<br><b>C e E incorretas:</b> São características do Estágio 3 (anemia instalada)."
+            },
+            {
+                topic: "Tópico 2: Metabolismo do Ferro e Anemia Ferropriva",
+                question: "Qual condição causa tanto perda contínua quanto má absorção profunda de ferro?",
+                options: [
+                    "Gastrite atrófica por H. pylori.",
+                    "Doença celíaca com acometimento de duodeno e jejuno proximal.",
+                    "Diverticulose colônica isolada.",
+                    "Doença hemorroidária crônica.",
+                    "Pólipos de reto."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> A Doença Celíaca destrói as vilosidades do duodeno (principal local de absorção de ferro) e pode causar micro-sangramentos inflamatórios.<br><b>A, C e D incorretas:</b> Podem causar sangramento ou falta de ácido, mas não destroem o sítio primário absortivo."
+            },
+
+            // TÓPICO 3
+            {
+                topic: "Tópico 3: Anemia das Doenças Crônicas (ADC)",
+                question: "Paciente com artrite reumatoide apresenta Hb 9,5. O mecanismo central é:",
+                options: [
+                    "Autoanticorpos contra eritropoietina.",
+                    "IL-6 estimulando hepcidina, sequestrando o ferro nos macrófagos.",
+                    "Ação lítica do TNF diretamente nas hemácias.",
+                    "Inibição da ALA-sintase por imunocomplexos.",
+                    "Aumento da depuração renal de transferrina."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> A ADC (ou anemia da inflamação) é mediada pela IL-6 que eleva a hepcidina, impedindo a reciclagem do ferro pelos macrófagos.<br><b>A e C incorretas:</b> A anemia é por falha de produção (hipoproliferativa), não hemolítica ou por anticorpo anti-EPO."
+            },
+            {
+                topic: "Tópico 3: Anemia das Doenças Crônicas (ADC)",
+                question: "Qual perfil laboratorial aponta para ADC?",
+                options: [
+                    "Ferritina baixa, ferro baixo, CTLF alta.",
+                    "Ferritina elevada/normal, ferro baixo, CTLF baixa e ferro presente nos macrófagos medulares.",
+                    "Ferritina normal, ferro alto, CTLF elevada.",
+                    "Ausência de ferro nos macrófagos, IST < 10%.",
+                    "Ferro normal, RDW elevado e VCM < 60."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> Na ADC o ferro está 'preso' (estoque normal/alto = ferritina normal/alta), mas não circula (ferro sérico baixo). A CTLF cai por ser proteína negativa de fase aguda.<br><b>A e D incorretas:</b> Padrão de ferropriva."
+            },
+            {
+                topic: "Tópico 3: Anemia das Doenças Crônicas (ADC)",
+                question: "Do ponto de vista evolutivo, a redução do ferro na ADC é considerada:",
+                options: [
+                    "Um erro genético das células tumorais.",
+                    "Mecanismo para aumentar a Hb glicada.",
+                    "Estratégia para limitar ferro para microrganismos e neoplasias.",
+                    "Efeito deletério da hepcidina sobre a Vitamina B12.",
+                    "Reflexo do aumento da vida média das hemácias."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> O corpo retira o ferro de circulação para 'matar de fome' bactérias e células cancerígenas que dependem do metal para proliferar."
+            },
+            {
+                topic: "Tópico 3: Anemia das Doenças Crônicas (ADC)",
+                question: "Sobre os índices hematimétricos na ADC, é correto:",
+                options: [
+                    "Ocorre macrocitose franca desde o início.",
+                    "Inicialmente é normo/normo, podendo tornar-se microcítica tardiamente.",
+                    "VCM invariavelmente inferior a 70 desde o primeiro dia.",
+                    "Esfregaço mostra neutrófilos hipersegmentados.",
+                    "A intensidade da hipocromia precede a redução da Hb."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> Como o estoque de ferro existe (mas está preso), a microcitose só surge quando a carência funcional se torna muito crônica.<br><b>D incorreta:</b> Hipersegmentação é da megaloblástica."
+            },
+            {
+                topic: "Tópico 3: Anemia das Doenças Crônicas (ADC)",
+                question: "A interpretação da ferritina em pacientes inflamados é difícil porque:",
+                options: [
+                    "É degradada por bactérias.",
+                    "É uma proteína de fase aguda (sobe na inflamação independente do estoque).",
+                    "Exerce transporte reverso de ferro.",
+                    "Converte-se em transferrina via ACTH.",
+                    "Nunca se altera em infecções como tuberculose."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> Se o paciente está inflamado, a ferritina pode estar 300 (normal), mas o estoque real de ferro pode estar baixo. Ferritina baixa sempre indica ferropenia, mas alta nem sempre indica estoque cheio."
+            },
+            {
+                topic: "Tópico 3: Anemia das Doenças Crônicas (ADC)",
+                question: "Constituem mecanismos sinérgicos adicionais na ADC:",
+                options: [
+                    "Redução da sobrevida eritrocitária e má resposta à EPO por ação de citocinas.",
+                    "Proliferação de megacariócitos competitivos.",
+                    "Hipercloridria gástrica mediada por IL-1.",
+                    "Aumento da absorção de ferro heme.",
+                    "Destruição esplênica por hipertermia."
+                ],
+                answer: 0,
+                explanation: "<b>A CORRETA:</b> Além do ferro preso, as citocinas (TNF, Interferon) 'atordoam' a medula, que deixa de responder à eritropoietina adequadamente."
+            },
+
+            // TÓPICO 4
+            {
+                topic: "Tópico 4: Anemia Sideroblástica",
+                question: "Os sideroblastos em anel na medula representam:",
+                options: [
+                    "Transferrina não degradada no núcleo.",
+                    "Corpúsculos de Howell-Jolly.",
+                    "Acúmulo de ferro nas mitocôndrias por falha na síntese do heme.",
+                    "Precipitação de globinas beta livres.",
+                    "Infiltração macrofágica rica em hemossiderina."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> Se o corpo não consegue fabricar o heme (protoporfirina), o ferro entra na mitocôndria mas não tem onde se ligar, acumulando-se ao redor do núcleo."
+            },
+            {
+                topic: "Tópico 4: Anemia Sideroblástica",
+                question: "Qual micronutriente é a base terapêutica para formas congênitas (ALAS2)?",
+                options: [
+                    "Ácido fólico.",
+                    "Vitamina C.",
+                    "Piridoxina (Vitamina B6).",
+                    "Vitamina B12.",
+                    "Zinco."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> A enzima ALA-Sintase (ALAS) depende de B6. Doses altas de B6 podem 'forçar' a enzima defeituosa a funcionar."
+            },
+            {
+                topic: "Tópico 4: Anemia Sideroblástica",
+                question: "Mecanismo das complicações sistêmicas (Diabetes/ICC) na Sideroblástica:",
+                options: [
+                    "Hipóxia crônica gerando necrose.",
+                    "Acúmulo sistêmico de ferro (hemossiderose) nos órgãos.",
+                    "Reação aloimune pós-transfusional.",
+                    "Depleção de glicina proteica.",
+                    "Efeito adverso da piridoxina."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> Como o ferro não é usado para fazer sangue, ele sobra e deposita no coração (ICC), pâncreas (Diabetes) e fígado (Cirrose)."
+            },
+            {
+                topic: "Tópico 4: Anemia Sideroblástica",
+                question: "Sobre a via do heme, assinale a fisiologicamente exata:",
+                options: [
+                    "ALA-desidratase une o ferro à protoporfirina.",
+                    "ALA ocorre no citoplasma e retorna à mitocôndria.",
+                    "ALA nasce na mitocôndria, vai ao citoplasma e o produto final volta à mitocôndria para agir com a ferroquelatase.",
+                    "Processo é exclusivamente citoplasmático.",
+                    "Hepcidina bloqueia a CPOX mitocondrial."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> A síntese do heme começa e termina na mitocôndria, com etapas intermediárias no citoplasma."
+            },
+            {
+                topic: "Tópico 4: Anemia Sideroblástica",
+                question: "Fármaco/condição associada à sideroblástica adquirida reversível:",
+                options: [
+                    "Omeprazol.",
+                    "Sulfato ferroso.",
+                    "Antiácidos de alumínio.",
+                    "Isoniazida e Álcool.",
+                    "Parvovírus B19."
+                ],
+                answer: 3,
+                explanation: "<b>D CORRETA:</b> Isoniazida antagoniza a Vitamina B6. O álcool é tóxico mitocondrial direto."
+            },
+            {
+                topic: "Tópico 4: Anemia Sideroblástica",
+                question: "Perfil cinético do ferro na Sideroblástica:",
+                options: [
+                    "Ferro baixo, CTLF alta.",
+                    "Ferro elevado, CTLF normal/baixa, IST alto e ferritina elevada.",
+                    "Ferro baixo, ferritina normal.",
+                    "Ausência de transferrina.",
+                    "IST reduzido e microcitose."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> É o oposto da ferropriva. Sobra ferro (ferro alto, ferritina alta, saturação alta)."
+            },
+
+            // TÓPICO 5
+            {
+                topic: "Tópico 5: Anemias Macrocíticas e Megaloblásticas",
+                question: "Explique o fenômeno da 'armadilha do folato':",
+                options: [
+                    "Falta de folato impede a metilação do fator intrínseco.",
+                    "Sem B12, o folato fica preso na forma metilada, impedindo a síntese de DNA.",
+                    "Enzimas pancreáticas degradam a haptocorrina.",
+                    "Sequestro de B12 pelos macrófagos via hepcidina.",
+                    "Inibição por ácido metilmalônico no RNA."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> A B12 é necessária para 'liberar' o folato de sua forma metilada. Sem B12, você pode ter folato, mas ele está 'preso' e inútil."
+            },
+            {
+                topic: "Tópico 5: Anemias Macrocíticas e Megaloblásticas",
+                question: "Idoso com VCM 115 e neuropatia. Quais exames confirmam carência de B12?",
+                options: [
+                    "Ácido metilmalônico normal e homocisteína alta.",
+                    "Ácido metilmalônico elevado e homocisteína elevada.",
+                    "Ácido metilmalônico reduzido e homocisteína normal.",
+                    "Ambos normais.",
+                    "Ferritina indetectável."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> O ácido metilmalônico elevado é específico para deficiência de B12. A homocisteína sobe tanto na falta de B12 quanto de Folato."
+            },
+            {
+                topic: "Tópico 5: Anemias Macrocíticas e Megaloblásticas",
+                question: "Mecanismo da Anemia Perniciosa:",
+                options: [
+                    "Uso de IBP.",
+                    "Autoanticorpos contra células parietais e Fator Intrínseco.",
+                    "Ressecção de íleo terminal.",
+                    "Deficiência de haptocorrina salivar.",
+                    "Anticorpos anti-transferrina."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> É uma doença autoimune. O corpo destrói a fábrica de ácido e de fator intrínseco no estômago."
+            },
+            {
+                topic: "Tópico 5: Anemias Macrocíticas e Megaloblásticas",
+                question: "Pós-bariátrica (Y de Roux) com anemia dimórfica. Justificativa:",
+                options: [
+                    "Deficiência de B6 e Cobre.",
+                    "Deficiência exclusiva de Ferro no íleo.",
+                    "Falta de acidez/duodeno (Ferro) e falta de células parietais/fator intrínseco (B12).",
+                    "Deficiência de Ácido Fólico isolada.",
+                    "Falência hepática."
+                ],
+                answer: 2,
+                explanation: "<b>C CORRETA:</b> Bariátrica desvia o duodeno (onde absorve ferro) e reduz o estômago (onde produz fator intrínseco para absorver B12)."
+            },
+            {
+                topic: "Tópico 5: Anemias Macrocíticas e Megaloblásticas",
+                question: "Língua lisa, brilhante e dolorosa (Glossite Atrófica) ocorre por:",
+                options: [
+                    "Patognomônico de talassemia.",
+                    "Prejuízo na síntese de DNA afetando epitélios de alta renovação.",
+                    "Deposição de cristais de hemossiderina.",
+                    "Infiltração de plasmócitos.",
+                    "Sintoma prodrômico de mielodisplasia."
+                ],
+                answer: 1,
+                explanation: "<b>B CORRETA:</b> Como as células da língua se renovam muito rápido, a falta de DNA (por falta de B12/Folato) faz a mucosa 'afinar' e ficar careca (despapilada)."
+            },
+            {
+                topic: "Tópico 5: Anemias Macrocíticas e Megaloblásticas",
+                question: "Doença de Crohn com ressecção e RDW de 20%. Explicação:",
+                options: [
+                    "Coexistência de populações microcíticas (ferro) e macrocíticas (B12), gerando anemia dimórfica.",
+                    "Resposta terapêutica à EPO.",
+                    "Esquizócitos por vaso-oclusão.",
+                    "Artefato por crioglobulinas.",
+                    "Transição para leucemia."
+                ],
+                answer: 0,
+                explanation: "<b>A CORRETA:</b> O paciente não absorve ferro (células pequenas) nem B12 (células grandes). O sangue vira uma mistura de tamanhos, o que aumenta o RDW."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let answered = Array(questions.length).fill(null);
+
+        const container = document.getElementById('quiz-container');
+        const prevBtn = document.getElementById('prev-btn');
+        const nextBtn = document.getElementById('next-btn');
+        const navInfo = document.getElementById('nav-info');
+        const progressText = document.getElementById('progress-text');
+        const progressBar = document.getElementById('progress-bar');
+        const scoreText = document.getElementById('score-text');
+
+        function loadQuestion(index) {
+            const q = questions[index];
+            
+            let html = `
+                <div class="question-card bg-white p-6 md:p-8 rounded-2xl shadow-sm border border-slate-200">
+                    <div class="mb-4">
+                        <span class="text-xs font-bold uppercase tracking-wider text-blue-500">${q.topic}</span>
+                        <h3 class="text-xl font-semibold text-slate-800 mt-2">${q.question}</h3>
+                    </div>
+                    <div class="space-y-3 mt-6">
+            `;
+
+            q.options.forEach((opt, i) => {
+                const isSelected = answered[index] === i;
+                const isCorrect = q.answer === i;
+                let stateClass = "";
+                
+                if (answered[index] !== null) {
+                    if (isCorrect) stateClass = "correct";
+                    else if (isSelected) stateClass = "incorrect";
+                }
+
+                html += `
+                    <div class="relative">
+                        <input type="radio" name="option" id="opt${i}" class="option-input hidden" 
+                            ${answered[index] !== null ? 'disabled' : ''} 
+                            ${isSelected ? 'checked' : ''} 
+                            onclick="selectOption(${i})">
+                        <label for="opt${i}" class="option-label block p-4 rounded-xl text-slate-700 font-medium ${stateClass}">
+                            <span class="inline-block w-8 h-8 rounded-full bg-slate-100 text-center leading-8 mr-3 text-sm font-bold">${String.fromCharCode(65 + i)}</span>
+                            ${opt}
+                        </label>
+                    </div>
+                `;
+            });
+
+            html += `</div>`;
+
+            if (answered[index] !== null) {
+                html += `
+                    <div class="explanation show-explanation mt-8 p-6 bg-slate-50 rounded-xl border-l-4 border-blue-500">
+                        <h4 class="font-bold text-slate-800 mb-2">Gabarito Comentado:</h4>
+                        <p class="text-slate-600 leading-relaxed">${q.explanation}</p>
+                    </div>
+                `;
+            }
+
+            html += `</div>`;
+            container.innerHTML = html;
+
+            // Update UI
+            navInfo.innerText = `Questão ${index + 1} de ${questions.length}`;
+            progressText.innerText = q.topic;
+            progressBar.style.width = `${((index + 1) / questions.length) * 100}%`;
+            prevBtn.disabled = index === 0;
+            
+            if (index === questions.length - 1) {
+                nextBtn.innerText = "Finalizar";
+            } else {
+                nextBtn.innerText = "Próxima";
+            }
+        }
+
+        window.selectOption = function(optionIndex) {
+            if (answered[currentQuestion] !== null) return;
+            
+            answered[currentQuestion] = optionIndex;
+            if (optionIndex === questions[currentQuestion].answer) {
+                score++;
+            }
+            
+            scoreText.innerText = `Pontuação: ${score}/30`;
+            loadQuestion(currentQuestion);
+        };
+
+        nextBtn.onclick = () => {
+            if (currentQuestion < questions.length - 1) {
+                currentQuestion++;
+                loadQuestion(currentQuestion);
+            } else {
+                showResults();
+            }
+        };
+
+        prevBtn.onclick = () => {
+            if (currentQuestion > 0) {
+                currentQuestion--;
+                loadQuestion(currentQuestion);
+            }
+        };
+
+        function showResults() {
+            container.classList.add('hidden');
+            document.querySelector('.flex.justify-between.items-center.mt-8').classList.add('hidden');
+            const screen = document.getElementById('results-screen');
+            screen.classList.remove('hidden');
+            
+            let desc = "";
+            const perc = (score / 30) * 100;
+            if (perc >= 90) desc = `Excelente! Você acertou ${score} de 30 (${perc}%). Nível Especialista.`;
+            else if (perc >= 70) desc = `Muito bom! Você acertou ${score} de 30 (${perc}%). Nível Residente.`;
+            else desc = `Bom esforço. Você acertou ${score} de 30 (${perc}%). Continue revisando a fisiopatologia!`;
+            
+            document.getElementById('final-score-desc').innerText = desc;
+        }
+
+        // Initialize
+        loadQuestion(0);
+
+    </script>
+</body>
+</html>
